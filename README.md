@@ -15,13 +15,13 @@
 
 - [Быстрый старт](#быстрый-старт)
 - [Тестируемый сервис](#тестируемый-сервис)
-- [Матрица покрытия](#матрица-покрытия)
+- [Покрытие тестами](#-покрытие-тестами)
 - [Технологии](#технологии)
 - [Структура проекта](#структура-проекта)
-- [Принятые решения](#принятые-решения)
 - [Запуск тестов](#-запуск-тестов)
+- [Конфигурация](#-конфигурация)
 - [Лучшие практики](#лучшие-практики)
-- [Лицензия](#лицензия)
+- [Лицензия](#-лицензия)
 
 ---
 
@@ -92,7 +92,7 @@ curl -i https://selenoid.qa.guru/wd/hub/status
 
 ---
 
-## 🧪 Матрица покрытия
+## 🧪 Покрытие тестами
 
 | Эндпоинт / сценарий | Статус-код | Поля и счётчики | JSON Schema | Негатив |
 |------|:------:|:------:|:------:|:------:|
@@ -106,8 +106,8 @@ curl -i https://selenoid.qa.guru/wd/hub/status
 | Класс | Тестов | Что покрывает |
 |------|:------:|------|
 | [`StatusTests.java`](src/test/java/tests/StatusTests.java) | 5 | Позитивные тесты `GET /status`: статус-код, состав ключей, согласованность счётчиков слотов, наличие браузеров с версиями, JSON Schema |
-| [`WdHubStatusTests.java`](src/test/java/tests/WdHubStatusTests.java) | 4 | Новые тесты по заданию: текст `Selenoid <версия> built at <дата>`, `ready: true`, JSON Schema |
-| [`SelenoidNegativeTests.java`](src/test/java/tests/SelenoidNegativeTests.java) | 3 | Негативные: `401` без авторизации (плюс заголовок `WWW-Authenticate`), `401` с неверным паролем, `404` на несуществующий ресурс |
+| [`WdHubStatusTests.java`](src/test/java/tests/WdHubStatusTests.java) | 4 | Тесты `GET /wd/hub/status`: статус-код и `content-type`, готовность Selenoid (`ready: true`), текст версии в формате `Selenoid <версия> built at <дата>`, JSON Schema |
+| [`SelenoidNegativeTests.java`](src/test/java/tests/SelenoidNegativeTests.java) | 3 | Негативные проверки: `401` без авторизации (плюс заголовок `WWW-Authenticate`), `401` с неверным паролем, `404` на несуществующий ресурс |
 
 ---
 
@@ -136,9 +136,9 @@ rest_api_rest_assured_tests_1/
     └── test/
         ├── java/
         │   └── tests/
-        │       ├── TestBase.java                 # baseURI, basic auth, логирование при падении
-        │       ├── StatusTests.java              # Тесты /status (адаптированы под текущий ответ)
-        │       ├── WdHubStatusTests.java         # Новые тесты /wd/hub/status по заданию
+        │       ├── TestBase.java                 # baseURI, basic auth, логирование
+        │       ├── StatusTests.java              # Тесты GET /status
+        │       ├── WdHubStatusTests.java         # Тесты GET /wd/hub/status
         │       └── SelenoidNegativeTests.java    # Негативные проверки
         └── resources/
             └── schemas/
@@ -148,49 +148,12 @@ rest_api_rest_assured_tests_1/
 
 ---
 
-## 💡 Принятые решения
-
-| Решение | Почему |
-|------|------|
-| **Устойчивая проверка текста версии** | Версия сборки Selenoid на сервере меняется — хардкод версии сломался бы при первом же обновлении |
-| **Динамические счётчики вместо хардкода** | Счётчики меняются вместе с нагрузкой на общий грид — проверяются инварианты, а не конкретные числа |
-| **Прямой `baseURI` без редиректа** | При кросс-хостном редиректе basic auth ведёт себя ненадёжно — `baseURI` задаётся сразу конечным адресом |
-| **Авторизация в `RequestSpecification`** | Позитивный сценарий получает готовую auth-спеку из `TestBase`, негативные тесты сознательно идут без неё |
-| **Без Page Object** | Page Object — паттерн UI-автоматизации; общие настройки вынесены в `TestBase`, запросы — инлайн в тестах |
-
-### Устойчивая проверка текста версии
-
-Версия сборки Selenoid на сервере меняется, поэтому проверяется формат текста `Selenoid <версия> built at <дата>`, а не конкретная версия. Тот же формат зашит и в схему через pattern:
-
-```java
-.body("value.message", startsWith("Selenoid"))
-.body("value.message", containsString("built at"))
-```
-
-```json
-"message": {
-  "type": "string",
-  "pattern": "^Selenoid .+ built at .+$"
-}
-```
-
-### Динамические счётчики вместо хардкода
-
-Сервер общий для всех, счётчики меняются вместе с нагрузкой — тест проверяет согласованность значений, а не конкретные числа:
-
-```java
-assertTrue(total > 0, "total должен быть больше нуля");
-assertTrue(used <= total, "used не может превышать total");
-```
-
----
-
 ## ▶️ Запуск тестов
 
 ```bash
 gradlew clean test                                    # все 12 тестов
-gradlew test --tests "tests.StatusTests"              # только тесты занятия
-gradlew test --tests "tests.WdHubStatusTests"         # только тесты по заданию
+gradlew test --tests "tests.StatusTests"              # только тесты /status
+gradlew test --tests "tests.WdHubStatusTests"         # только тесты /wd/hub/status
 gradlew test --tests "tests.SelenoidNegativeTests"    # только негативные проверки
 ```
 
@@ -198,16 +161,41 @@ gradlew test --tests "tests.SelenoidNegativeTests"    # только негат�
 
 ---
 
+## 🔧 Конфигурация
+
+Базовая настройка — в [`TestBase.java`](src/test/java/tests/TestBase.java):
+
+```java
+static {
+    // компактный лог каждого запроса: метод, URI и строка статуса ответа
+    RestAssured.filters(
+            new RequestLoggingFilter(METHOD),
+            new RequestLoggingFilter(URI),
+            new ResponseLoggingFilter(STATUS)
+    );
+}
+
+@BeforeAll
+public static void setUp() {
+    RestAssured.baseURI = "https://selenoid.qa.guru";
+
+    authorizedRequest = new RequestSpecBuilder()
+            .setAuth(preemptive().basic("user1", "1234"))
+            .build();
+}
+```
+
+---
+
 ## 📐 Лучшие практики
 
 | Практика | Реализация |
 |------|------|
-| **Централизованная конфигурация** | `baseURI`, auth-спека и логирование — в `TestBase.setUp()`, тесты получают готовую спецификацию |
-| **Preemptive basic auth** | `RequestSpecBuilder` + `preemptive().basic(...)` — заголовок `Authorization` уходит с первым запросом, без лишнего handshake |
+| **Централизованная конфигурация** | `baseURI`, auth-спека и логирование — в `TestBase`, тесты получают готовую спецификацию |
+| **Preemptive basic auth** | `RequestSpecBuilder` + `preemptive().basic(...)` — заголовок `Authorization` уходит с первым запросом |
 | **JSON Schema валидация** | Строгие схемы draft-07 в `schemas/`: `additionalProperties: false`, `required`, `const`, `pattern` |
-| **Компактное логирование** | Фильтры в `TestBase` печатают для каждого запроса метод, URI и статус ответа; тело выводится только у маленьких эндпоинтов (`/wd/hub/status`, негативные), у объёмного `/status` — без тела |
+| **Компактное логирование** | Фильтры печатают для каждого запроса метод, URI и статус ответа; тело — только у маленьких эндпоинтов |
 | **Описательные имена тестов** | Понятные имена методов + `@DisplayName` на русском для читаемого отчёта |
-| **UTF-8 по умолчанию** | `options.encoding` в `build.gradle`, `gradle.properties`, `jvmArgs` — русские `@DisplayName` не зависят от кодировки ОС |
 | **Gradle Wrapper** | Проект собирается без установленного Gradle — версия зафиксирована в `gradle-wrapper.properties` |
 
 ---
