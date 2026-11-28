@@ -32,7 +32,7 @@
 ```bash
 git clone https://github.com/Electroniktm/rest_api_rest_assured_tests_1.git
 cd rest_api_rest_assured_tests_1
-gradlew clean test
+gradle clean test
 ```
 
 ---
@@ -119,7 +119,7 @@ curl -i https://selenoid.qa.guru/wd/hub/status
 | **HTTP-клиент** | REST Assured | 6.0.0 |
 | **Валидация схем** | json-schema-validator | 6.0.0 |
 | **Тестовый фреймворк** | JUnit Jupiter | 5.14.3 |
-| **Сборка** | Gradle (wrapper) | 8.6 |
+| **Сборка** | Gradle | 8.6 |
 | **Тестируемый сервис** | Selenoid | Облачный `selenoid.qa.guru` |
 
 ---
@@ -129,9 +129,6 @@ curl -i https://selenoid.qa.guru/wd/hub/status
 ```
 rest_api_rest_assured_tests_1/
 ├── build.gradle                                  # Конфигурация сборки и зависимости
-├── settings.gradle                               # Имя проекта
-├── gradle.properties                             # file.encoding=UTF-8
-├── gradlew / gradlew.bat / gradle/wrapper/       # Gradle Wrapper 8.6
 └── src/
     └── test/
         ├── java/
@@ -151,10 +148,10 @@ rest_api_rest_assured_tests_1/
 ## ▶️ Запуск тестов
 
 ```bash
-gradlew clean test                                    # все 12 тестов
-gradlew test --tests "tests.StatusTests"              # только тесты /status
-gradlew test --tests "tests.WdHubStatusTests"         # только тесты /wd/hub/status
-gradlew test --tests "tests.SelenoidNegativeTests"    # только негативные проверки
+gradle clean test                                     # все 12 тестов
+gradle test --tests "tests.StatusTests"               # только тесты /status
+gradle test --tests "tests.WdHubStatusTests"          # только тесты /wd/hub/status
+gradle test --tests "tests.SelenoidNegativeTests"     # только негативные проверки
 ```
 
 Адрес сервиса и учётные данные зашиты в [`TestBase.java`](src/test/java/tests/TestBase.java) — дополнительные параметры не нужны.
@@ -196,7 +193,6 @@ public static void setUp() {
 | **JSON Schema валидация** | Строгие схемы draft-07 в `schemas/`: `additionalProperties: false`, `required`, `const`, `pattern` |
 | **Компактное логирование** | Фильтры печатают для каждого запроса метод, URI и статус ответа; тело — только у маленьких эндпоинтов |
 | **Описательные имена тестов** | Понятные имена методов + `@DisplayName` на русском для читаемого отчёта |
-| **Gradle Wrapper** | Проект собирается без установленного Gradle — версия зафиксирована в `gradle-wrapper.properties` |
 
 ---
 
