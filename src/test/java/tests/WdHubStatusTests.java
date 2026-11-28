@@ -25,6 +25,7 @@ public class WdHubStatusTests extends TestBase {
                 .when()
                 .get("/wd/hub/status")
                 .then()
+                .log().body() // тело маленькое — показываем целиком
                 .statusCode(200)
                 .contentType("application/json");
     }
@@ -37,6 +38,7 @@ public class WdHubStatusTests extends TestBase {
                 .when()
                 .get("/wd/hub/status")
                 .then()
+                .log().body() // тело маленькое — показываем целиком
                 .statusCode(200)
                 .body("value.ready", is(true));
     }
@@ -49,6 +51,7 @@ public class WdHubStatusTests extends TestBase {
                 .when()
                 .get("/wd/hub/status")
                 .then()
+                .log().body() // тело маленькое — показываем целиком
                 .statusCode(200)
                 .body("value.message", startsWith("Selenoid"))
                 .body("value.message", containsString("built at"));
@@ -62,6 +65,7 @@ public class WdHubStatusTests extends TestBase {
                 .when()
                 .get("/wd/hub/status")
                 .then()
+                .log().body() // тело маленькое — показываем целиком
                 .statusCode(200)
                 .body(matchesJsonSchemaInClasspath("schemas/wd_hub_status_schema.json"));
     }

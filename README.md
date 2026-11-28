@@ -207,7 +207,7 @@ gradlew test --tests "tests.SelenoidNegativeTests"    # только негат�
 | **Централизованная конфигурация** | `baseURI`, auth-спека и логирование — в `TestBase.setUp()`, тесты получают готовую спецификацию |
 | **Preemptive basic auth** | `RequestSpecBuilder` + `preemptive().basic(...)` — заголовок `Authorization` уходит с первым запросом, без лишнего handshake |
 | **JSON Schema валидация** | Строгие схемы draft-07 в `schemas/`: `additionalProperties: false`, `required`, `const`, `pattern` |
-| **Логирование без шума** | `enableLoggingOfRequestAndResponseIfValidationFails()` — полные логи только при упавшем тесте |
+| **Компактное логирование** | Фильтры в `TestBase` печатают для каждого запроса метод, URI и статус ответа; тело выводится только у маленьких эндпоинтов (`/wd/hub/status`, негативные), у объёмного `/status` — без тела |
 | **Описательные имена тестов** | Понятные имена методов + `@DisplayName` на русском для читаемого отчёта |
 | **UTF-8 по умолчанию** | `options.encoding` в `build.gradle`, `gradle.properties`, `jvmArgs` — русские `@DisplayName` не зависят от кодировки ОС |
 | **Gradle Wrapper** | Проект собирается без установленного Gradle — версия зафиксирована в `gradle-wrapper.properties` |

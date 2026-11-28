@@ -16,6 +16,7 @@ public class SelenoidNegativeTests extends TestBase {
                 .when()
                 .get("/wd/hub/status")
                 .then()
+                .log().body() // тело маленькое — показываем целиком
                 .statusCode(401)
                 .header("WWW-Authenticate", equalTo("Basic realm=\"Selenoid\""));
     }
@@ -28,6 +29,7 @@ public class SelenoidNegativeTests extends TestBase {
                 .when()
                 .get("/wd/hub/status")
                 .then()
+                .log().body() // тело маленькое — показываем целиком
                 .statusCode(401);
     }
 
@@ -38,6 +40,7 @@ public class SelenoidNegativeTests extends TestBase {
                 .when()
                 .get("/api/unknown-resource")
                 .then()
+                .log().body() // тело маленькое — показываем целиком
                 .statusCode(404)
                 .contentType(containsString("text/plain"))
                 .body(containsString("404 page not found"));
