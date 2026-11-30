@@ -7,7 +7,7 @@
 [![Gradle](https://img.shields.io/badge/Gradle-8.6-blue.svg)](https://gradle.org/)
 [![Selenoid](https://img.shields.io/badge/Selenoid-cloud-lightgrey.svg)](https://aerokube.com/selenoid/)
 
-> API-автотесты учебного облачного Selenoid ([selenoid.qa.guru](https://selenoid.qa.guru)) на REST Assured 6 и JUnit 5: проверки статуса и счётчиков слотов, валидация ответов по JSON Schema (draft-07), негативные проверки авторизации. Домашнее задание модуля 5 «Тестирование API, Бэкенда и БД» (QA.GURU | Java, 44 поток). (обновлено 28.11.2026)
+> API-автотесты учебного облачного Selenoid ([selenoid.qa.guru](https://selenoid.qa.guru)) на REST Assured 6 и JUnit 5: проверки статуса и счётчиков слотов, валидация ответов по JSON Schema (draft-07), негативные проверки авторизации. Домашнее задание модуля 5 «Тестирование API, Бэкенда и БД» (QA.GURU | Java, 44 поток).
 
 ---
 
