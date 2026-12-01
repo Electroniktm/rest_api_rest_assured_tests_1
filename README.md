@@ -1,6 +1,5 @@
 # Автотесты REST API Selenoid на REST Assured
 
-[![build](https://github.com/Electroniktm/rest_api_rest_assured_tests_1/actions/workflows/build.yml/badge.svg)](https://github.com/Electroniktm/rest_api_rest_assured_tests_1/actions/workflows/build.yml)
 [![Java](https://img.shields.io/badge/Java-17-orange.svg)](https://openjdk.org/)
 [![REST Assured](https://img.shields.io/badge/REST%20Assured-6.0.0-green.svg)](https://github.com/rest-assured/rest-assured)
 [![json-schema-validator](https://img.shields.io/badge/json--schema--validator-6.0.0-blue.svg)](https://github.com/rest-assured/rest-assured/tree/master/json-schema-validator)
